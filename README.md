@@ -1,36 +1,35 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# SaringASN (MVP v1.0)
 
-## Getting Started
+Aplikasi web **cepat, ringan, dan gratis (tanpa login)** untuk mencari, menyaring, menyimpan, dan membandingkan formasi **CPNS & PPPK 2026** dengan data yang sudah dinormalisasi.
 
-First, run the development server:
+## Fitur Utama
+
+- **Multi-Filter Pencarian:** Jenjang pendidikan (`S-1`, `D-IV`, `D-III`, `SMA`, `SMK`, `Profesi`, `S-2`), Jurusan dengan **autocomplete toleran typo** (*fuzzy search* + singkatan seperti `TI`, `SI`, `DKV`, `PWK`), Instansi, Kategori (`CPNS`/`PPPK`), dan Jenis Formasi (`Umum`, `Cumlaude`, `Disabilitas`, dll.).
+- **Smart Filter Kota/Kabupaten (UPT Mapped):** Menyaring Provinsi & Kota/Kabupaten hasil ekstraksi nama unit kerja/UPT (contoh: memilih `Kota Semarang` otomatis memunculkan UPT pusat seperti `Kantor Imigrasi TPI Semarang`, `Kanwil Kemenkumham Jateng`, `BBWS Pemali Juana`, `RSUP Dr. Kariadi`). Dilengkapi *toggle* untuk menyertakan/mengecualikan formasi `"Penempatan Seluruh Indonesia"`.
+- **Info Kuota & Rasio Persaingan:** Menampilkan kuota, jumlah pelamar (atau status `"Belum rilis"` jika belum tersedia), rasio persaingan (`1 : N`), dan indikator warna tingkat keketatan (Rendah / Sedang / Tinggi).
+- **Filter & Sorting Gaji:** Slider & preset batas minimum gaji, serta pengurutan berdasarkan Relevansi, Gaji Tertinggi, Kuota Terbanyak, dan Rasio Persaingan Terendah.
+- **Bandingkan Formasi (`/compare`):** Pilih 2–3 formasi melalui *floating bar* lalu bandingkan berdampingan dengan **highlight otomatis hijau** pada nilai terbaik (gaji tertinggi, kuota terbanyak, rasio terendah) dan tautan berbagi.
+- **Bookmark Lokal (`localStorage`):** Simpan daftar incaran di Drawer **Tersimpan** tanpa perlu login, dengan tombol langsung masuk ke mode Bandingkan.
+- **URL Search Params Sync:** Seluruh filter tersinkronisasi dengan URL sehingga tautan pencarian dapat langsung dibagikan.
+
+## Menjalankan Lokal
 
 ```bash
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Buka [http://localhost:3000](http://localhost:3000). Aplikasi langsung memuat **30.695 formasi real resmi SSCASN BKN 2026** hasil ekstraksi dari `https://api-rekrutmen.bkn.go.id` yang tersimpan di `data/formations-sscasn-2026.json`.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Memperbarui Data Real SSCASN 2026 (Python ETL)
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```bash
+python etl/scraper.py            # Scrape live dari api-rekrutmen.bkn.go.id -> data/formations-sscasn-2026.json
+python etl/scraper.py --push     # Scrape live + bulk upsert langsung ke Supabase
+```
 
-## Learn More
+## Integrasi Supabase (Opsional)
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+1. Jalankan skema & *indexing* pada [`supabase/schema.sql`](./supabase/schema.sql) di SQL Editor Supabase Anda.
+2. Salin `.env.example` menjadi `.env.local` dan isi `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, dan `SUPABASE_SERVICE_ROLE_KEY`.
+3. Jalankan `python etl/scraper.py --push`.

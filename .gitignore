@@ -32,6 +32,10 @@ yarn-error.log*
 
 # env files (can opt-in for committing if needed)
 .env*
+!.env.example
+
+# uncompressed local data json (we commit the compact .json.gz snapshot)
+data/*.json
 
 # vercel
 .vercel
