@@ -37,6 +37,10 @@ yarn-error.log*
 # uncompressed local data json (we commit the compact .json.gz snapshot)
 data/*.json
 
+# python cache
+__pycache__/
+*.py[cod]
+
 # vercel
 .vercel
 
