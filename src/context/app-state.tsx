@@ -287,7 +287,7 @@ export function AppStateProvider({ children }: { children: React.ReactNode }) {
         <div
           role="status"
           aria-live="polite"
-          className="fixed top-18 right-4 z-[80] max-w-xs sm:max-w-sm"
+          className="fixed top-24 lg:top-18 right-3 left-3 sm:left-auto sm:right-4 z-[80] sm:max-w-sm pointer-events-none flex justify-center sm:justify-end"
         >
           <div
             className={`flex items-center gap-2.5 rounded-xl border px-3.5 py-2.5 text-xs font-medium shadow-lg backdrop-blur-md ${

@@ -302,7 +302,7 @@ export function FormationsExplorer({
     <div className="min-h-screen flex flex-col">
       <Navbar lastUpdated={response.lastUpdated} />
 
-      <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 pt-6 pb-28">
+      <main className="mx-auto w-full max-w-7xl flex-1 px-4 sm:px-6 pt-6 pb-44 sm:pb-32">
         {/* Clean Editorial Intro */}
         <section className="mb-6 flex flex-col gap-4 border-b border-slate-200 pb-6">
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-3">
@@ -380,10 +380,10 @@ export function FormationsExplorer({
             </div>
           </div>
 
-          {/* Quick Presets */}
+          {/* Quick Presets — wraps neatly on mobile with zero mid-word clipping */}
           {!hasAnyCriteria && (
-            <div className="no-scrollbar flex items-center gap-2 overflow-x-auto pb-0.5">
-              <span className="shrink-0 text-[11px] font-medium text-slate-500">
+            <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
+              <span className="shrink-0 text-[11px] font-medium text-slate-500 mr-0.5">
                 Filter cepat:
               </span>
               {QUICK_PRESETS.map((preset) => (
@@ -393,7 +393,7 @@ export function FormationsExplorer({
                   onClick={() =>
                     updateFilters({ ...DEFAULT_FILTERS, ...preset.patch })
                   }
-                  className="shrink-0 rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
+                  className="rounded-full border border-slate-200 bg-white px-3 py-1 text-[11px] font-medium text-slate-700 transition-colors hover:border-blue-300 hover:bg-blue-50 hover:text-blue-700 cursor-pointer"
                 >
                   {preset.label}
                 </button>

@@ -297,7 +297,7 @@ export function CVRecommender({ facets, lastUpdated }: CVRecommenderProps) {
     <div className="min-h-screen flex flex-col">
       <Navbar lastUpdated={result?.lastUpdated ?? lastUpdated} />
 
-      <main className="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 pt-6 pb-28">
+      <main className="mx-auto w-full max-w-5xl flex-1 px-4 sm:px-6 pt-6 pb-44 sm:pb-32">
         {/* Header */}
         <section className="mb-6 flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-slate-200 pb-5">
           <div className="space-y-1">
@@ -696,7 +696,7 @@ export function CVRecommender({ facets, lastUpdated }: CVRecommenderProps) {
                   ))}
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="grid w-full sm:w-auto grid-cols-1 min-[420px]:grid-cols-2 sm:flex items-center gap-2">
                   <Select
                     value={preferences.kategori || "all"}
                     onValueChange={(val) =>
@@ -707,7 +707,7 @@ export function CVRecommender({ facets, lastUpdated }: CVRecommenderProps) {
                   >
                     <SelectTrigger
                       aria-label="Filter kategori ASN"
-                      className="h-8 min-w-[136px]"
+                      className="h-9 sm:h-8 w-full sm:w-auto sm:min-w-[136px]"
                     >
                       <SelectValue placeholder="Semua Kategori" />
                     </SelectTrigger>
@@ -728,7 +728,7 @@ export function CVRecommender({ facets, lastUpdated }: CVRecommenderProps) {
                   >
                     <SelectTrigger
                       aria-label="Urutkan rekomendasi"
-                      className="h-8 min-w-[205px]"
+                      className="h-9 sm:h-8 w-full sm:w-auto sm:min-w-[205px]"
                     >
                       <SelectValue placeholder="Urutkan" />
                     </SelectTrigger>
@@ -1023,13 +1023,13 @@ export function CVRecommender({ facets, lastUpdated }: CVRecommenderProps) {
                             )}
                           </div>
 
-                          <div className="hidden sm:flex px-4 py-2.5 items-center justify-end">
+                          <div className="flex px-4 py-2.5 items-center justify-end">
                             <button
                               type="button"
                               onClick={() => setSelectedDetail(f)}
                               className="text-[11px] font-semibold text-blue-600 hover:text-blue-700 cursor-pointer"
                             >
-                              Lihat detail →
+                              Lihat detail &amp; syarat →
                             </button>
                           </div>
                         </div>
